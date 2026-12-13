@@ -13,7 +13,7 @@ A Node.js/Express service that renders Single Page Applications (SPAs) using Pup
 
 ## Prerequisites
 
-- Node.js 22 or later (CI runs on 24)
+- Node.js 26 or later (the active LTS; CI and the Docker image run on 26)
 - npm 10+
 - Git
 

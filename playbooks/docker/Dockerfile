@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 
 RUN apk add --no-cache git
 
@@ -19,7 +19,7 @@ COPY .git .git
 
 RUN npm run clean-compile
 
-FROM node:24-alpine
+FROM node:26-alpine
 
 LABEL org.opencontainers.image.source=https://github.com/ruchira088/video-downloader-spa-renderer
 

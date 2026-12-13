@@ -10,7 +10,7 @@ An Express 5 service that renders SPAs with Puppeteer/Chromium: `POST /render` r
 
 The repo contains **two independent npm projects**:
 
-- Root — the renderer service (TypeScript, CommonJS, Node 24 in CI)
+- Root — the renderer service (TypeScript, CommonJS, Node 26 in CI and Docker)
 - `health-check-spa/` — a React Router v8 + Vite SPA with its own `package.json`, deployed to AWS via Terraform; run npm commands for it from inside that directory
 
 ## Commands (root project)
@@ -69,7 +69,7 @@ Shared fixtures and mocks live in `src/test/`; that directory is excluded from `
 Both projects are on **TypeScript 7**, the native (Go) compiler. It ships `tsc` as a platform binary and no longer exposes a JavaScript compiler API, which rules out every tool that used to drive `typescript` in-process:
 
 - **ESLint → [oxlint](https://oxc.rs)**: `typescript-eslint` peer-caps at `typescript <6.1.0`, so it cannot run against TS 7. Rules live in `.oxlintrc.json` (one per project — the root config ignores `health-check-spa/`, which has its own). Config is JSONC, so comments are allowed. Rule set is `correctness` + `suspicious` + `pedantic`, roughly the old `tseslint.configs.strict`; the rules turned off there are annotated with why.
-- **ts-node → tsx**: used by `npm start` and `npm run build-info`. Node 24's built-in type stripping is not an option because the source uses non-erasable syntax (`enum` in `HealthService.ts`, a parameter property in `RenderingService.ts`).
+- **ts-node → tsx**: used by `npm start` and `npm run build-info`. Node's built-in type stripping is not an option because the source uses non-erasable syntax (`enum` in `HealthService.ts`, a parameter property in `RenderingService.ts`).
 - **ts-jest → babel-jest**: `jest.config.js` strips types with `@babel/preset-typescript`. Babel does **not** type check, so `npm run typecheck` covers the tests and scripts that `tsc` skips during `npm run compile`. Run it after touching test files.
 
 Type-aware lint rules (`oxlint --type-aware`, via `oxlint-tsgolint`) are not enabled: `tsconfig.json` excludes the test files, so tsgolint has no program for them and reports everything as `error`-typed. Enabling it would mean restructuring the tsconfigs first.
