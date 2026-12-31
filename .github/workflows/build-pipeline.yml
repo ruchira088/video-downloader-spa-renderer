@@ -117,7 +117,9 @@ jobs:
   deploy-to-staging:
     name: Deploy to staging
     runs-on: ubuntu-latest
-    environment: Staging
+    environment:
+      name: Staging
+      url: https://staging.spa-renderer.video.home.ruchij.com/service/information
 
     if: github.ref == 'refs/heads/main'
 
@@ -149,7 +151,9 @@ jobs:
   deploy-to-production:
     name: Deploy to production
     runs-on: ubuntu-latest
-    environment: Production
+    environment:
+      name: Production
+      url: https://spa-renderer.video.home.ruchij.com/service/information
 
     if: github.ref == 'refs/heads/main'
 
